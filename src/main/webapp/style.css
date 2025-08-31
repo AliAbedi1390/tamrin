@@ -1,0 +1,18 @@
+.gallery {
+  height: 3000px; /* ارتفاع زیاد برای اسکرول */
+  background: #f0f0f0;
+}
+
+.sticky-image {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sticky-image img {
+  max-width: 80%;
+  max-height: 80%;
+}

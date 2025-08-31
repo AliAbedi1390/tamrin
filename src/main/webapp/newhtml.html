@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fa">
+    <head>
+        <meta charset="UTF-8">
+        <title>انیمیشن دست‌ها با اسکرول</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            body {
+                margin: 0;
+                height: 200vh;
+                background: #222;
+                font-family: sans-serif;
+            }
+
+            #introImage {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 10;
+                transition: opacity 0.5s ease;
+            }
+
+            #handsContainer {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 0;
+                height: 0;
+                opacity: 0;
+                transition: opacity 0.5s ease;
+            }
+
+            .hand {
+                position: absolute;
+                width: 300px;
+                height: 300px;
+            }
+
+            #handsOverlay {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 300px;
+                height: 300px;
+                z-index: 10;
+            }
+
+            .handLayer {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+            }
+
+
+        </style>
+    </head>
+    <body>
+
+
+        <div id="handsOverlay">
+            <!-- تصویر دست بسته -->
+            <img class="handLayer" id="baseHands" src="img/1.png" alt="دست بسته"/>
+
+            <!-- دست چپ باز -->
+            <img class="handLayer" style="display: none" id="leftHand" src="img/hand2.png" alt="دست چپ"/>
+
+            <!-- دست راست باز -->
+            <img class="handLayer"  style="display: none" id="rightHand" src="img/hand1.png" alt="دست راست"/>
+        </div>
+
+
+        <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+        <script>
+           window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+
+    // مقدار فاصله از مرکز بر اساس اسکرول
+    const distance = Math.min(scrollY *1, window.innerWidth); // محدود به عرض صفحه
+
+    // وقتی اسکرول بیشتر از 100 شد، تصویر دست بسته محو و دست‌های باز ظاهر بشن
+    if (scrollY > 100) {
+        document.getElementById('baseHands').style.opacity = '0';
+ $("#lefthand").show();
+  $("#righthand").show();
+
+        // اعمال مستقیم translateX با anime.js
+        document.getElementById('leftHand').style.transform = `translateX(${-distance}px)`;
+        document.getElementById('rightHand').style.transform = `translateX(${distance}px)`;
+    } else {
+        document.getElementById('baseHands').style.opacity = '1';
+
+        // بازگشت به حالت اولیه
+        document.getElementById('leftHand').style.transform = `translateX(0px)`;
+        document.getElementById('rightHand').style.transform = `translateX(0px)`;
+    }
+});
+
+        </script>
+
+    </body>
+</html>
